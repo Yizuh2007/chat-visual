@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Chat Visual Interactivo</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Canvas para mapa y jugadores -->
+    <canvas id="game-canvas" width="800" height="600"></canvas>
+
+    <!-- Chat -->
+    <div id="chat-area">
+        <div id="messages"></div>
+        <input id="msg-input" type="text" placeholder="Escribe un mensaje...">
+        <button id="send-btn">Enviar</button>
+    </div>
+
+    <!-- Socket.io y JS -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/client.js"></script>
+</body>
+</html>
