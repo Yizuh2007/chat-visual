@@ -4,7 +4,6 @@ const socket = io();
 const canvas = document.getElementById("game-canvas");
 const ctx = canvas.getContext("2d");
 
-// Tamaño jugador
 const PLAYER_SIZE = 30;
 
 // Jugador local
@@ -38,14 +37,32 @@ function movePlayer() {
     socket.emit("playerMove", { x: player.x, y: player.y, color: player.color });
 }
 
-// Dibujar todos los jugadores
+// Dibujar mapa y jugadores
 function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    // Fondo tipo plaza
+    ctx.fillStyle = "#3c3c3c";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
 
+    // Límites del mapa
+    ctx.strokeStyle = "#555";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(0, 0, canvas.width, canvas.height);
+
+    // Dibujar jugadores
     for(let id in players){
         const p = players[id];
+
+        // Jugador
         ctx.fillStyle = p.color;
         ctx.fillRect(p.x, p.y, PLAYER_SIZE, PLAYER_SIZE);
+
+        // Burbujas de chat
+        if(p.bubble){
+            ctx.fillStyle = "white";
+            ctx.font = "14px Arial";
+            ctx.textAlign = "center";
+            ctx.fillText(p.bubble, p.x + PLAYER_SIZE/2, p.y - 10);
+        }
     }
 
     requestAnimationFrame(draw);
@@ -60,7 +77,7 @@ socket.on("updatePlayers", data => {
 });
 
 // ---------------------
-// Chat básico
+// Chat lateral
 // ---------------------
 const messages = document.getElementById("messages");
 const input = document.getElementById("msg-input");
@@ -73,7 +90,7 @@ sendBtn.onclick = () => {
     }
 };
 
-// Recibir mensajes
+// Recibir mensajes del chat lateral
 socket.on("receiveMessage", data => {
     const p = document.createElement("p");
     p.textContent = `${data.id.substring(0,5)}: ${data.msg}`;
